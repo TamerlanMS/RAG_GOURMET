@@ -7,7 +7,7 @@ Base = declarative_base()
 
 engine = create_engine(
     settings.SYNC_DATABASE_URL,
-    pool_pre_ping=True,
+    poolclass=NullPool,
     future=True,
 )
 
@@ -19,3 +19,4 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
+
