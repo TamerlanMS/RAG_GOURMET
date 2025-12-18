@@ -1,5 +1,6 @@
 from typing import Generator
 from sqlalchemy import create_engine
+from sqlalchemy.pool import NullPool
 from sqlalchemy.orm import Session, sessionmaker, declarative_base
 from src.settings.db_settings import settings
 
@@ -19,4 +20,5 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
+
 
