@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:17.5
-    container_name: postgres_container_gmz
+    container_name: postgres_container_gourmet
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASS}
